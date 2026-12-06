@@ -194,7 +194,7 @@
       "isDraft": false,
       "contentKo": "### 개인 블로그 SEO 최적화\n- Google에서 **\"엄성준\"** 검색 시 개인 블로그가 최상위에 노출되도록 SEO 작업 수행\n\n블로그: [developer-sungjun.tistory.com](https://developer-sungjun.tistory.com/)",
       "contentEn": "### Personal Blog SEO Optimization\n- Conducted SEO work so that my personal blog appears at the top of Google search results for the query **\"엄성준\"**\n\nBlog: [developer-sungjun.tistory.com](https://developer-sungjun.tistory.com/)",
-      "mediaUrl": "/images/answers/answer-7.gif",
+      "mediaUrl": "/images/answers/answer-7.mp4",
       "mediaType": "IMAGE",
       "questionId": 3
     },
@@ -224,7 +224,7 @@
       "isDraft": false,
       "contentKo": "## iOS 환경에서 키보드가 화면을 가리는 문제 해결\n\n### 문제 상황\nAutoWini 클레임 프로젝트에서 React로 웹·모바일·앱 모두를 지원하는 채팅 UI 반응형 웹을 구현하던 중,\n**iOS 환경에서 `input`/`textarea`로 입력 시 키보드가 올라오면서 뷰포트 높이를 인식하지 못해 키보드가 화면을 가리는 문제**가 발생했습니다.\n\n### 문제 해결 방법\n화면 높이가 변할 때 동적으로 **vh(viewport height)** 값을 재설정하는 방식으로 해결했습니다.\n\n```css\n#viewContainer {\n  height: 100vh;\n  height: calc(var(--vh, 1vh) * 100);\n}\n```\n\n```tsx\nuseEffect(() => {\n  const resizeListener = () => {\n    const vh = window.innerHeight * 0.01;\n    document.documentElement.style.setProperty(\"--vh\", `${vh}px`);\n  };\n\n  resizeListener();\n  window.addEventListener(\"resize\", resizeListener);\n  return () => {\n    window.removeEventListener(\"resize\", resizeListener);\n  };\n}, []);\n```",
       "contentEn": "## Fixing the iOS Keyboard Covering the Screen\n\n### Problem\nWhile building a responsive chat UI in the AutoWini Claim project that had to work across web, mobile, and app via React,\n**on iOS, focusing an `input`/`textarea` would raise the keyboard, the viewport height wasn't recognized correctly, and the keyboard ended up covering the screen.**\n\n### Solution\nDynamically reset the **vh (viewport height)** value whenever the window height changes.\n\n```css\n#viewContainer {\n  height: 100vh;\n  height: calc(var(--vh, 1vh) * 100);\n}\n```\n\n```tsx\nuseEffect(() => {\n  const resizeListener = () => {\n    const vh = window.innerHeight * 0.01;\n    document.documentElement.style.setProperty(\"--vh\", `${vh}px`);\n  };\n\n  resizeListener();\n  window.addEventListener(\"resize\", resizeListener);\n  return () => {\n    window.removeEventListener(\"resize\", resizeListener);\n  };\n}, []);\n```",
-      "mediaUrl": "/images/answers/answer-10.png",
+      "mediaUrl": "/images/answers/answer-10.webp",
       "mediaType": "IMAGE",
       "questionId": 5
     },
@@ -234,7 +234,7 @@
       "isDraft": false,
       "contentKo": "## iOS Safari에서 CSS가 정상 작동하지 않는 문제 해결\n\n### 문제 상황\nChrome에서는 정상 작동하는 CSS가 **Safari에서는 정상 작동하지 않는 문제**가 발생했습니다.\n\n### 문제 해결 방법\nSass 코드 테스트/실행이 가능한 [SassMeister](https://www.sassmeister.com)를 활용해 CSS를 최적화하고, **자식 요소 선택자를 이용한 코드를 분리**하는 작업을 수행하여 문제를 해결했습니다.",
       "contentEn": "## Resolving CSS Issues on iOS Safari\n\n### Problem\nCSS that worked normally in Chrome **didn't work properly in Safari**.\n\n### Solution\nUsed [SassMeister](https://www.sassmeister.com), an online platform for testing and running Sass code, to optimize the CSS and **separate rules that relied on child element selectors**, which resolved the issue.",
-      "mediaUrl": "/images/answers/answer-11.png",
+      "mediaUrl": "/images/answers/answer-11.webp",
       "mediaType": "IMAGE",
       "questionId": 5
     },
@@ -244,7 +244,7 @@
       "isDraft": false,
       "contentKo": "## New Portfolio\n\n- **기간**: 2024.05.19 ~ 2024.06.01\n- **사용 기술**: React, TypeScript, Tailwind CSS, Zustand, react-i18next, Vite\n\n### 간단 설명\nReact와 TypeScript를 사용하여 개발한 개인 포트폴리오 프로젝트입니다.\n\n### 링크\n- 깃허브: [umsungjun/new_portfolio](https://github.com/umsungjun/new_portfolio)\n- 배포 사이트: [umsungjun.vercel.app](https://umsungjun.vercel.app/)",
       "contentEn": "## New Portfolio\n\n- **Duration**: 2024.05.19 ~ 2024.06.01\n- **Tech Stack**: React, TypeScript, Tailwind CSS, Zustand, react-i18next, Vite\n\n### Description\nA personal portfolio project developed using React and TypeScript.\n\n### Links\n- GitHub: [umsungjun/new_portfolio](https://github.com/umsungjun/new_portfolio)\n- Live Site: [umsungjun.vercel.app](https://umsungjun.vercel.app/)",
-      "mediaUrl": "/images/answers/answer-12.gif",
+      "mediaUrl": "/images/answers/answer-12.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -254,7 +254,7 @@
       "isDraft": false,
       "contentKo": "## Next Portfolio\n\n- **기간**: 2023.06.01 ~ 2023.06.04\n- **사용 기술**: Next.js, TypeScript, Tailwind CSS, BootStrap Icon, LottieFiles Animation, Vite\n\n### 간단 설명\nNext.js와 TypeScript를 사용하여 개발한 개인 포트폴리오 프로젝트입니다.\n\n### 링크\n- 깃허브: [umsungjun/Next-Portfolio](https://github.com/umsungjun/Next-Portfolio)\n- 배포 사이트: [next-portfolio-umsungjun.vercel.app](https://next-portfolio-umsungjun.vercel.app/)",
       "contentEn": "## Next Portfolio\n\n- **Duration**: 2023.06.01 ~ 2023.06.04\n- **Tech Stack**: Next.js, TypeScript, Tailwind CSS, BootStrap Icon, LottieFiles Animation, Vite\n\n### Description\nA personal portfolio project developed using Next.js and TypeScript.\n\n### Links\n- GitHub: [umsungjun/Next-Portfolio](https://github.com/umsungjun/Next-Portfolio)\n- Live Site: [next-portfolio-umsungjun.vercel.app](https://next-portfolio-umsungjun.vercel.app/)",
-      "mediaUrl": "/images/answers/answer-13.gif",
+      "mediaUrl": "/images/answers/answer-13.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -274,7 +274,7 @@
       "isDraft": false,
       "contentKo": "## Poketmon Master\n\n- **기간**: 2023.03.13 ~ 2023.03.24\n- **사용 기술**: React, TypeScript, Redux Toolkit, Styled-Components, Kakao SDK, Vite\n\n### 간단 설명\nReact와 TypeScript를 사용하고 **Poke API** 데이터를 활용하여 만든 포켓몬 도감 프로젝트입니다.\n\n### 링크\n- 깃허브: [umsungjun/PoketmonMaster](https://github.com/umsungjun/PoketmonMaster)\n- 배포 사이트: [poketmon-master.vercel.app](https://poketmon-master.vercel.app/)",
       "contentEn": "## Poketmon Master\n\n- **Duration**: 2023.03.13 ~ 2023.03.24\n- **Tech Stack**: React, TypeScript, Redux Toolkit, Styled-Components, Kakao SDK, Vite\n\n### Description\nA Pokédex project built with React and TypeScript using the **Poke API**.\n\n### Links\n- GitHub: [umsungjun/PoketmonMaster](https://github.com/umsungjun/PoketmonMaster)\n- Live Site: [poketmon-master.vercel.app](https://poketmon-master.vercel.app/)",
-      "mediaUrl": "/images/answers/answer-15.gif",
+      "mediaUrl": "/images/answers/answer-15.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -284,7 +284,7 @@
       "isDraft": false,
       "contentKo": "## ReactShop\n\n- **기간**: 2023.03.02 ~ 2023.03.12\n- **사용 기술**: React, TypeScript, Redux Toolkit, Styled-Components, Kakao SDK, Vite\n\n### 간단 설명\nReact와 TypeScript를 사용하고 **Fake Store API** 데이터를 활용하여 만든 쇼핑몰 프로젝트입니다.\n\n### 링크\n- 깃허브: [umsungjun/React-Shop--TS](https://github.com/umsungjun/React-Shop--TS)\n- 배포 사이트: [react-shop-ts-hazel.vercel.app](https://react-shop-ts-hazel.vercel.app/)",
       "contentEn": "## ReactShop\n\n- **Duration**: 2023.03.02 ~ 2023.03.12\n- **Tech Stack**: React, TypeScript, Redux Toolkit, Styled-Components, Kakao SDK, Vite\n\n### Description\nAn e-commerce project built with React and TypeScript using the **Fake Store API**.\n\n### Links\n- GitHub: [umsungjun/React-Shop--TS](https://github.com/umsungjun/React-Shop--TS)\n- Live Site: [react-shop-ts-hazel.vercel.app](https://react-shop-ts-hazel.vercel.app/)",
-      "mediaUrl": "/images/answers/answer-16.gif",
+      "mediaUrl": "/images/answers/answer-16.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -304,7 +304,7 @@
       "isDraft": false,
       "contentKo": "## Portfolio with Claude Code\n\n- **기간**: 2026.02.11 ~ 2026.02.21\n- **사용 기술**: HTML5, CSS3, JavaScript\n\n### 간단 설명\n**Claude Code의 Plan 모드**를 활용하여 프로젝트 계획 수립부터 기획, UI 구현, 인터랙션 개발까지 전 과정을 **30분 만에 완료**한 개발자 웹 이력서 프로젝트입니다.\n\n### 링크\n- 깃허브: [umsungjun/portfolio-with-claude-code](https://github.com/umsungjun/portfolio-with-claude-code)\n- 배포 사이트: [portfolio-with-claude-code.vercel.app](https://portfolio-with-claude-code.vercel.app)",
       "contentEn": "## Portfolio with Claude Code\n\n- **Duration**: 2026.02.11 ~ 2026.02.21\n- **Tech Stack**: HTML5, CSS3, JavaScript\n\n### Description\nA developer web resume project completed in **just 30 minutes** - covering planning, concept design, UI implementation, and interaction development - using **Claude Code's Plan mode**.\n\n### Links\n- GitHub: [umsungjun/portfolio-with-claude-code](https://github.com/umsungjun/portfolio-with-claude-code)\n- Live Site: [portfolio-with-claude-code.vercel.app](https://portfolio-with-claude-code.vercel.app)",
-      "mediaUrl": "/images/answers/answer-18.gif",
+      "mediaUrl": "/images/answers/answer-18.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -314,7 +314,7 @@
       "isDraft": false,
       "contentKo": "## LET'S KO\n\n- **기간**: 2026.02.17 ~\n- **사용 기술**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Supabase (PostgreSQL), next-intl, Google Gemini API, Vercel\n\n### 간단 설명\n평소 UFC 시청을 취미로 즐기며, **UFC 웰터급 파이터 고석현 (The Korean Tyson)** 선수를 응원하는 마음에서 출발한 개인 프로젝트입니다.\n\n선수 관련 정보와 팬 활동을 하나의 공간에서 경험할 수 있도록 기획·개발했습니다.\n\n### 링크\n- 깃허브: [umsungjun/lets-ko](https://github.com/umsungjun/lets-ko)\n- 배포 사이트: [lets-ko.vercel.app](https://lets-ko.vercel.app/)",
       "contentEn": "## LET'S KO\n\n- **Duration**: 2026.02.17 ~\n- **Tech Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Supabase (PostgreSQL), next-intl, Google Gemini API, Vercel\n\n### Description\nA personal project inspired by my hobby of watching UFC, built to support **UFC welterweight fighter Go Seok-hyun (The Korean Tyson)**.\n\nPlanned and developed as a unified space where users can explore fighter-related information and engage in fan activities.\n\n### Links\n- GitHub: [umsungjun/lets-ko](https://github.com/umsungjun/lets-ko)\n- Live Site: [lets-ko.vercel.app](https://lets-ko.vercel.app/)",
-      "mediaUrl": "/images/answers/answer-19.gif",
+      "mediaUrl": "/images/answers/answer-19.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -324,7 +324,7 @@
       "isDraft": false,
       "contentKo": "## Frontend Kit\n\n- **기간**: 2026.02.21 ~\n- **사용 기술**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Google Gemini API, Vercel, PWA (Serwist)\n\n### 간단 설명\n프론트엔드 개발자 면접 준비를 위한 **플래시카드 웹앱**입니다. 출퇴근 시간에 스와이프하며 핵심 개념을 빠르게 복습하고, 앱을 벗어나지 않고 **AI에게 바로 질문**할 수 있도록 기획·개발했습니다.\n\n### 주요 기능\n- CS, JavaScript, React 등 **7개 카테고리** 질문\n- AI 문답 (카드 컨텍스트 포함)\n- 랜덤 셔플 모드\n- 다크모드\n- 글자 크기 조절\n- **PWA 설치** 지원\n\n### 링크\n- 깃허브: [umsungjun/frontend-kit](https://github.com/umsungjun/frontend-kit)\n- 배포 사이트: [kr-frontend-kit.vercel.app](https://kr-frontend-kit.vercel.app)",
       "contentEn": "## Frontend Kit\n\n- **Duration**: 2026.02.21 ~\n- **Tech Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Google Gemini API, Vercel, PWA (Serwist)\n\n### Description\nA **flashcard web app** for frontend developer interview preparation. Designed for quick concept review by swiping through cards during commutes, with the ability to **ask the AI directly** without leaving the app.\n\n### Key Features\n- **7 categories** including CS, JavaScript, React\n- AI chat with card context\n- Random shuffle mode\n- Dark mode\n- Font size adjustment\n- **PWA installation** support\n\n### Links\n- GitHub: [umsungjun/frontend-kit](https://github.com/umsungjun/frontend-kit)\n- Live Site: [kr-frontend-kit.vercel.app](https://kr-frontend-kit.vercel.app)",
-      "mediaUrl": "/images/answers/answer-20.gif",
+      "mediaUrl": "/images/answers/answer-20.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },
@@ -334,7 +334,7 @@
       "isDraft": false,
       "contentKo": "## When Cherry Blossoms\n\n- **기간**: 2026.03 ~ 2026.04\n- **사용 기술**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Firebase Firestore, Google Gemini API, Vercel\n\n### 간단 설명\n매년 봄 벚꽃 개화 시기를 매번 검색하다 보니, **지역별 개화 정보를 한눈에 볼 수 있는 공간**이 있으면 좋겠다는 생각에서 출발한 개인 프로젝트입니다.\n\n### 주요 기능\n- **전국 16개 지역** 벚꽃 개화 예보 및 현황\n- **AI(Gemini)** 가 날씨 데이터 기반으로 개화일을 예측 → 기상청 예보와 나란히 비교\n- AI 챗봇 **\"버꼬\"** 와 대화하며 방문 추천 명소 정보 제공\n\n### 링크\n- 깃허브: [umsungjun/when-cherry-blossoms](https://github.com/umsungjun/when-cherry-blossoms)\n- 배포 사이트: [when-cherry-blossoms.vercel.app](https://when-cherry-blossoms.vercel.app)",
       "contentEn": "## When Cherry Blossoms\n\n- **Duration**: 2026.03 ~ 2026.04\n- **Tech Stack**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Firebase Firestore, Google Gemini API, Vercel\n\n### Description\nA personal project born from the habit of searching for cherry blossom timing every spring - a place to see **regional bloom information at a glance**.\n\n### Key Features\n- Bloom forecasts and status for **16 regions** across South Korea\n- **AI (Gemini)** predicts bloom dates from weather data → compared side-by-side with official KMA forecasts\n- Chat with the AI bot **\"Beokko\"** for recommended spots to visit\n\n### Links\n- GitHub: [umsungjun/when-cherry-blossoms](https://github.com/umsungjun/when-cherry-blossoms)\n- Live Site: [when-cherry-blossoms.vercel.app](https://when-cherry-blossoms.vercel.app)",
-      "mediaUrl": "/images/answers/answer-21.gif",
+      "mediaUrl": "/images/answers/answer-21.mp4",
       "mediaType": "IMAGE",
       "questionId": 6
     },

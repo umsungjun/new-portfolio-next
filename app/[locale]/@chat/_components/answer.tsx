@@ -13,6 +13,8 @@ import remarkGfm from "remark-gfm";
 
 import { PhotoIcon, VideoCameraIcon } from "@heroicons/react/24/solid";
 
+import { isVideoSrc } from "../_lib/media";
+
 import ZoomImage from "./zoomImage";
 
 interface AnswerProps {
@@ -107,20 +109,33 @@ export default function Answer({ isRefresh, locale, chat }: AnswerProps) {
                   />
                   {t("referenceImage")}
                 </span>
-                {/* 썸네일과 확대본이 같은 파일을 공유해 확대 시 새 요청이 없음. 파일은 Drive 가 주던 w640 썸네일을 그대로 받아 둔 것 */}
+                {/* 썸네일과 확대본이 같은 파일을 공유해 확대 시 새 요청이 없음 */}
                 <ZoomImage zoomSrc={chat.mediaUrl} alt={t("referenceImage")}>
                   <div
                     className="relative mt-3 flex h-[200px] w-full rounded-lg overflow-hidden"
                     style={{ backgroundColor: "var(--color-bg-secondary)" }}
                   >
-                    {/* Next/Image는 최적화 URL을 써서 확대본과 캐시가 갈리므로, 동일 URL 재사용을 위해 일반 img 사용 */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      className="h-full w-full object-contain p-1"
-                      src={chat.mediaUrl}
-                      alt="referenceImage"
-                      loading="lazy"
-                    />
+                    {isVideoSrc(chat.mediaUrl) ? (
+                      // 움짤은 GIF 대신 mp4. 오디오 트랙을 빼 둬서(-an) 자동재생 정책에 걸리지 않는다
+                      <video
+                        className="h-full w-full object-contain p-1"
+                        src={chat.mediaUrl}
+                        aria-label="referenceImage"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : (
+                      // Next/Image는 최적화 URL을 써서 확대본과 캐시가 갈리므로, 동일 URL 재사용을 위해 일반 img 사용
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="h-full w-full object-contain p-1"
+                        src={chat.mediaUrl}
+                        alt="referenceImage"
+                        loading="lazy"
+                      />
+                    )}
                   </div>
                 </ZoomImage>
               </div>

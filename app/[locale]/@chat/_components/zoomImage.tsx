@@ -7,6 +7,8 @@ import PulseLoader from "react-spinners/PulseLoader";
 
 import { XMarkIcon } from "@heroicons/react/24/solid";
 
+import { isVideoSrc } from "../_lib/media";
+
 interface ZoomImageProps {
   zoomSrc: string;
   alt?: string;
@@ -21,7 +23,7 @@ interface ZoomImageProps {
  * 확대본(`zoomSrc`)이 썸네일과 다른 원격 이미지(예: 구글 드라이브 고해상도)일 때는 클릭 시점에
  * 처음 네트워크로 받아오므로, hover 시 미리 받아두고(prefetch) 로딩 중 스피너를 보여 체감 지연을 줄인다.
  *
- * @param zoomSrc - 확대 시 표시할 이미지 URL (썸네일과 달라도 됨, 예: 고해상도 변형)
+ * @param zoomSrc - 확대 시 표시할 이미지 URL (썸네일과 달라도 됨, 예: 고해상도 변형). `.mp4` 면 무음 반복 영상으로 띄운다
  * @param alt - 확대 이미지의 대체 텍스트
  * @param children - 클릭 트리거로 감쌀 썸네일 미디어 (`<img>` / Next `<Image>` 등)
  * @example
@@ -45,7 +47,13 @@ export default function ZoomImage({ zoomSrc, alt, children }: ZoomImageProps) {
 
   // 클릭 전 hover/focus 시 확대본을 미리 받아 캐시에 올려둔다(원격 이미지 지연 완화). 한 번만 수행.
   const prefetch = useCallback(() => {
-    if (prefetchedRef.current || typeof window === "undefined") return;
+    // 영상은 썸네일이 같은 파일을 이미 재생 중이라 받아 둘 게 없다
+    if (
+      prefetchedRef.current ||
+      typeof window === "undefined" ||
+      isVideoSrc(zoomSrc)
+    )
+      return;
     prefetchedRef.current = true;
     const img = new window.Image();
     img.src = zoomSrc;
@@ -120,20 +128,35 @@ export default function ZoomImage({ zoomSrc, alt, children }: ZoomImageProps) {
 
             {/* 이미지 자체 클릭은 오버레이로 전파되지 않게 막아 닫히지 않도록 한다. */}
             {/* 캐시된 이미지(SVG 등)는 마운트 시 이미 complete=true라 스피너 깜빡임 없이 바로 표시. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              ref={(node) => {
-                if (node?.complete) setIsLoaded(true);
-              }}
-              className={`lightboxImage${isLoaded ? " is-loaded" : ""}`}
-              src={zoomSrc}
-              alt={alt ?? ""}
-              onLoad={() => setIsLoaded(true)}
-              onError={() => setIsLoaded(true)}
-              onClick={(e) => e.stopPropagation()}
-            />
+            {isVideoSrc(zoomSrc) ? (
+              <video
+                className={`lightboxImage${isLoaded ? " is-loaded" : ""}`}
+                src={zoomSrc}
+                aria-label={alt ?? ""}
+                autoPlay
+                loop
+                muted
+                playsInline
+                onLoadedData={() => setIsLoaded(true)}
+                onError={() => setIsLoaded(true)}
+                onClick={(e) => e.stopPropagation()}
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                ref={(node) => {
+                  if (node?.complete) setIsLoaded(true);
+                }}
+                className={`lightboxImage${isLoaded ? " is-loaded" : ""}`}
+                src={zoomSrc}
+                alt={alt ?? ""}
+                onLoad={() => setIsLoaded(true)}
+                onError={() => setIsLoaded(true)}
+                onClick={(e) => e.stopPropagation()}
+              />
+            )}
           </div>,
-          document.body,
+          document.body
         )}
     </>
   );
