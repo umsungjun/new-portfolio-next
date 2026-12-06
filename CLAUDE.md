@@ -65,8 +65,10 @@ Next.js 15 풀스택 포트폴리오 애플리케이션 (React에서 마이그�
 질문 18개 · 답변 36개. 2026-11-05 보관하면서 Supabase 의 공개 질문·답변을 그대로 떠 왔고, 관리자 화면(`/admin`)과 Prisma 는 지웠다. 내용을 고칠 일이 생기면 이 JSON 을 직접 고친다.
 
 - 타입은 `lib/client/type.ts` 의 `Question` · `Answer`. 읽기는 `lib/server/qna.ts`
-- `mediaUrl` 은 IMAGE·VIDEO 모두 `public/` 아래 경로. 이미지는 `public/images/answers/answer-{답변 id}.{gif|png}`, 영상은 `public/videos/answers/{슬러그}.mp4`
+- `mediaUrl` 은 IMAGE·VIDEO 모두 `public/` 아래 경로. 이미지는 `public/images/answers/answer-{답변 id}.{mp4|webp}`, 영상은 `public/videos/answers/{슬러그}.mp4`
 - 답변 이미지는 Drive 원본이 아니라 사이트가 보여 주던 Drive 썸네일(w640)을 받은 것. 원본 GIF 는 최대 90MB 라 넣지 않았다
+- 움짤은 GIF 가 아니라 무음 mp4 다. mediaType 은 IMAGE 그대로 두고 `@chat/_lib/media.ts` 의 `isVideoSrc` 가 확장자로 갈라 자동·반복 재생한다. GIF 9개 33.3MB 가 mp4 로 2.2MB
+- 움짤을 새로 넣을 때는 `ffmpeg -i x.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 26 -an x.mp4`. 정지 이미지는 WebP(`cwebp -q 85`)
 
 ### 채팅 흐름
 
@@ -77,13 +79,13 @@ Next.js 15 풀스택 포트폴리오 애플리케이션 (React에서 마이그�
 5. 초기 인사 메시지 2개는 하드코딩(ID 998, 999)으로 API 조회 없이 스토어 초기값으로 설정
 6. 모바일(`web` 미만)에서는 채팅 스크롤 영역 최상단에 `MobileHero`(`@chat/_components/mobileHero.tsx`) 노출 — 프로필 이미지·소개·연락처·소셜 링크 + "대화 시작하기" CTA(채팅 영역으로 스크롤). `web:hidden`으로 데스크탑에서는 숨기고 `@side`가 대신 노출. 스크롤 로직은 `body.tsx`의 `scrollElementToTop` 헬퍼를 `scrollToLastQuestion`/`scrollToChat`이 공유
 
-미디어 렌더링: 답변 이미지는 확대본과 같은 파일을 쓰려고 일반 `<img>`, 동영상은 네이티브 `<video>`. 프로필 이미지 슬라이더는 Swiper 와 Next.js `<Image>` 로 `public/images/profile/` 을 쓴다.
+미디어 렌더링: 답변 이미지는 확대본과 같은 파일을 쓰려고 일반 `<img>`(mp4 움짤은 `autoPlay loop muted` `<video>`), 참고 영상은 컨트롤이 붙은 네이티브 `<video>`. 프로필 이미지 슬라이더는 Swiper 와 Next.js `<Image>` 로 `public/images/profile/` 을 쓴다.
 
 참고 영상은 YouTube 임베드 대신 `public/videos/answers/`에 직접 둠. 새 영상을 넣을 때:
 
 - H.264 mp4로 `-movflags +faststart`를 걸어 인코딩 (moov가 앞에 있어야 다 받기 전에 재생 시작)
 - 같은 이름의 `.jpg` 포스터를 함께 둠 (`answer.tsx`의 `getVideoPosterUrl`이 확장자만 바꿔 찾음)
-- GitHub 단일 파일 100MB 제한이 있으므로 CRF 28 전후로 재인코딩해 수십 MB 이하로 유지
+- CRF 30 · AAC 64k 로 재인코딩해 십여 MB 안쪽으로 유지. Vercel Hobby 는 팀 전체 배포 저장소가 10GB 이고 남아 있는 배포마다 `public/` 이 통째로 실린다
 
 ### 멀티 테마 시스템
 
